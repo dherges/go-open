@@ -1,4 +1,4 @@
-.PHONY: build build-linux-amd64 clean
+.PHONY: build build-linux-amd64 clean serve run test
 
 BIN := ./bin
 TARGET := open
@@ -14,7 +14,6 @@ build:
 
 clean:
 	@echo "Cleaning up old builds..."
-	go clean -cache
 	@rm -rf $(BIN)
 
 serve: build
