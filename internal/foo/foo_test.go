@@ -5,8 +5,8 @@ import (
 )
 
 func TestNewFoo(t *testing.T) {
-	a := NewFoo()
-	if a == nil {
-		t.Fatal("Expected a to be non-nil!")
+	got := NewFoo()
+	if got == nil {
+		t.Errorf("Expected NewFoo() to return non-nil value!, got=%v", got)
 	}
 }

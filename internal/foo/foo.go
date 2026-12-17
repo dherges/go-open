@@ -11,7 +11,10 @@ type Foo interface {
 }
 
 func NewFoo() Foo {
-	return &fooImpl{}
+	a := &fooImpl{}
+	a.Insert(0)
+
+	return nil
 }
 
 type fooImpl struct {
