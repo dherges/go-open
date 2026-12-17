@@ -5,5 +5,5 @@ import (
 )
 
 func main() {
-	fmt.Print("Hello, golang!")
+	fmt.Println("Hello, golang!")
 }
