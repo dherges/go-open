@@ -1,18 +1,34 @@
 package main
 
 import (
-	"context"
-	"fmt"
-	"errors"
+	//"context"
+	//"fmt"
+	//"errors"
 	"log/slog"
 	"net/http"
 	"os"
-	"os/signal"
-	"sync"
-	"time"
-	"go-open/internal/unique"
+	//"os/signal"
+	//"sync"
+	//"time"
+	"go-open/internal/echo"
 )
 
+func main() {
+	log := slog.New(slog.NewJSONHandler(os.Stdout, nil))
+	handler := echo.NewHttpHandler(log)
+	srv := &http.Server {
+		Addr: 		":8080",
+		Handler: 	handler,
+	}
+	err := srv.ListenAndServe()
+	if err != nil {
+		log.Error("Server failed to start!")
+	}
+}
+
+
+/*
+// main() + run() follows the pattern from Mat Ryer, Grafana Labs: https://grafana.com/blog/how-i-write-http-services-in-go-after-13-years/
 func main() {
 	ctx := context.Background()
 	if err := run(ctx, os.Getenv, os.Stdout); err != nil {
@@ -21,14 +37,13 @@ func main() {
 	}
 }
 
-// run() follows the pattern from Mat Ryer, Grafana Labs: https://grafana.com/blog/how-i-write-http-services-in-go-after-13-years/
 func run(ctx context.Context, getenv func(string) string, out *os.File) error {
 	ctx, stop := signal.NotifyContext(ctx, os.Interrupt)
 	defer stop()
 
 	log := slog.New(slog.NewJSONHandler(out, nil))
 	// XX: when multiple feature modules come in, split the http.Handler and http.ServeMux
-	handler := unique.NewUniqueHttp()
+	handler := echo.NewHttpHandler(log)
 	srv := &http.Server{
 		Addr:		":8080",
 		Handler:	handler,
@@ -54,3 +69,4 @@ func run(ctx context.Context, getenv func(string) string, out *os.File) error {
 	wg.Wait()
 	return nil
 }
+*/
