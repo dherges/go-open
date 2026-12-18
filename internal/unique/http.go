@@ -6,7 +6,7 @@ import (
 	"net/http"
 )
 
-func NewUniqueHttp() *http.Server {
+func NewUniqueHttp() *http.ServeMux {
 	mux := http.NewServeMux()
 
 	mux.Handle("/", http.NotFoundHandler())
@@ -14,8 +14,5 @@ func NewUniqueHttp() *http.Server {
 		fmt.Fprintf(w, "Hello, %q", html.EscapeString(r.URL.Path))
 	})
 
-	return &http.Server{
-		Addr:              ":8080",
-		Handler:           mux,
-	}
+	return mux
 }
